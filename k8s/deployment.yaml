@@ -1,0 +1,28 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: air-quality-app
+spec:
+  replicas: 2
+  selector:
+    matchLabels:
+      app: air-quality
+  template:
+    metadata:
+      labels:
+        app: air-quality
+    spec:
+      containers:
+        - name: air-quality-container
+          # GANTI dengan username Docker Hub kamu
+          image: 4realbim/air-quality-monitor:v1
+          ports:
+            - containerPort: 5000
+          envFrom:
+            - configMapRef:
+                name: air-quality-config
+          resources:
+            requests:
+              cpu: "100m"
+            limits:
+              cpu: "250m"
